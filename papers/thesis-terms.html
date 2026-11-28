@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>论文术语每日两词</title>
+<style>
+/* VOICE everyday study tool, calm and exact
+   IDEA a scholar's box of 文献卡片: ruled index cards, 朱批 for corrections, 竹青 for what is right
+   PICTURE today's two term cards, large, right under the action strip
+   COLOUR warm paper ground, dark ink band, 朱批红 for errors, 竹青绿 for correct
+   TYPE 楷体 for terms and title + system sans for body
+   LAYOUT laptop: dark action band, then two cards side by side; phone: one column, band, cards */
+:root{color-scheme:light dark;--bg:light-dark(#f3ede1,#17150f);--card:light-dark(#fffcf5,#221f18);--ink:light-dark(#2b2620,#ede6d7);--mute:light-dark(#6e6557,#a89e8c);--line:light-dark(#e0d5c1,#3b352b);--red:light-dark(#b0392a,#e8806d);--green:light-dark(#2f7350,#7cc49a);--wr:light-dark(#f8e6e1,#3a221d);--wg:light-dark(#e3f0e7,#1c3326);--band:light-dark(#2b2620,#0d0b08)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.kai{font-family:"Kaiti SC","STKaiti","KaiTi","楷体","AR PL UKai CN",serif}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.top{background:var(--band);color:#f3ede1;padding:24px 0 18px}
+.top h1{margin:0;font-size:clamp(30px,4vw,44px);line-height:1.1;font-weight:600}
+.sub{margin:6px 0 0;color:#cfc6b4;font-size:15px}
+.next{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:16px;padding:14px 16px;border-radius:12px;background:rgba(243,237,225,.09)}
+.next p{margin:0;flex:1 1 280px;font-size:17px}
+.next b{color:#fff}
+button{font:inherit;cursor:pointer}
+.btn{min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--ink);background:var(--card);color:var(--ink);font-size:16px}
+.btn.main{background:#b0392a;border-color:#b0392a;color:#fff}
+.btn:focus-visible,textarea:focus-visible,.tab:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px 20px;margin-top:14px}
+.stat{padding-top:8px;border-top:1px solid #5a5246}
+.stat strong{display:block;font-size:26px;line-height:1.25;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat span{font-size:13px;color:#cfc6b4}
+.judge{margin:12px 0 0;font-size:15px;color:#e9e1d1}
+nav.tabs{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tab{min-height:48px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font-size:16px;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red);font-weight:600}
+main{padding-top:24px;padding-bottom:48px}
+h2{font-size:22px;margin:0 0 8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px 20px}
+.card header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--red)}
+.term{margin:0;font-size:clamp(26px,3vw,32px);line-height:1.15;font-weight:600}
+.tag{font-size:13px;color:var(--mute)}
+.scene{margin:0 0 14px;padding:10px 14px;border-radius:8px;background:color-mix(in srgb,var(--line) 40%,transparent)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.lab{display:block;font-weight:600}
+.hint{margin:2px 0 6px;font-size:14px;color:var(--mute)}
+textarea{width:100%;min-height:76px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:16px;line-height:1.6;resize:vertical}
+.mine{margin:4px 0 0;padding:8px 12px;border-radius:8px;background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere}
+.ref{margin:6px 0 0;padding:8px 12px;border-radius:8px;background:var(--wg)}
+.ref small{display:block;color:var(--green);font-size:13px;font-weight:600}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--green)}
+.msg{min-height:1.5em;margin:10px 0;color:var(--red);font-size:15px}
+.ok{color:var(--green)}
+.bad{color:var(--red)}
+.done-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.ok{background:var(--wg)}
+.pill.bad{background:var(--wr)}
+.pill.new{background:color-mix(in srgb,var(--line) 55%,transparent);color:var(--mute)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.kind{font-size:13px;color:var(--mute)}
+.q .s{margin:4px 0 8px;font-size:17px}
+mark{background:none;color:var(--red);font-weight:600;border-bottom:2px solid var(--red)}
+.opt{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;margin-top:6px;border:1px solid var(--line);border-radius:8px}
+.opt input{width:20px;height:20px;flex:none;accent-color:var(--red)}
+.opt.right{border-color:var(--green);background:var(--wg)}
+.opt.wrong{border-color:var(--red);background:var(--wr)}
+.exp{margin:10px 0 0;font-size:15px;color:var(--mute)}
+.exp b{margin-right:8px}
+.spotgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.bars{display:grid;gap:8px;margin:10px 0 22px;max-width:640px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.bar .t{height:12px;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--line) 65%,transparent)}
+.bar .t i{display:block;height:100%;background:var(--red)}
+.bar b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
+.steps details{margin-top:4px;border:0;padding:0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.note{font-size:13px;color:var(--mute)}
+.hist{list-style:none;padding:0;margin:0;font-size:15px}
+.hist li{padding:6px 0;border-bottom:1px solid var(--line)}
+@media(max-width:900px){.grid2,.spotgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}.card{padding:16px}}
+@media(prefers-reduced-motion:no-preference){.card,.q{animation:rise .25s ease-out}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0" defer></script>
+<script src="thesis-cloud.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1 class="kai">论文术语 · 每日两词</h1>
+<p class="sub" id="sub"></p>
+<div class="next"><p id="next"></p><button class="btn main" id="nextBtn" type="button"></button></div>
+<div class="stats" id="stats"></div>
+<p class="judge" id="judge"></p>
+</div></header>
+<nav class="tabs"><div class="wrap" role="tablist">
+<button class="tab" role="tab" type="button" data-v="today" id="t-today">今日两词</button>
+<button class="tab" role="tab" type="button" data-v="spot" id="t-spot">辨认练习</button>
+<button class="tab" role="tab" type="button" data-v="bank" id="t-bank">术语表与进度</button>
+</div></nav>
+<section class="wrap" aria-labelledby="family-title">
+<h2 id="family-title">家庭云端</h2>
+<form id="thesis-unlock"><label for="thesis-pass">原家庭暗号</label>
+<input id="thesis-pass" type="password" autocomplete="off"> <button class="btn main">解锁</button></form>
+<button class="btn" id="thesis-upload" type="button">备份当前进度</button>
+<button class="btn" id="thesis-download" type="button">查看云端备份</button>
+<button class="btn" id="thesis-restore" type="button" hidden>恢复这份备份</button>
+<p class="note" id="thesis-cloud-status" role="status">解锁后可备份和恢复进度。</p>
+</section>
+<main class="wrap" id="view"></main>
+<script>
+{
+const TYPES={own:'自创概念',sch:'学者用法'};
+const P1='用一句大白话说清：它指什么，在什么情况下用，和什么不一样。';
+const P2={own:'在你的论文里它具体指什么？它是从哪个现有概念「不够用」的地方长出来的？',sch:'这位学者具体怎么用这个词？和你的用法差在哪？'};
+const P3='这个用词透露出什么立场（在反对谁、站在哪边）？你在第几章怎么用它？';
+const LABS=['① 术语本义','② 文中用法与依据','③ 立场与取用'];
+const CHK=['本义说准了','用法与依据准确','立场与取用说清了'];
+const T=[
+{id:'coh',w:'结构性交互连贯性',t:'own',ch:'第一章',scene:'以往判断互动叙事连不连贯，看的是写出来的内容好不好。本文换一个角度：玩家这一轮的行动，有没有成为后面故事的前提。',def:'判断故事连不连贯，不看内容写得好不好，而看玩家的行动有没有成为后面故事的前提。',mean:'第一章提出的评价标准，分三条：行动约束回应、跨轮约束兑现、约束同一故事处境。它从「输出优先框架」不够用的地方长出来：按内容质量判连贯，解释不了生成内容参差、玩家却仍觉得连贯的现象。',eff:'立场：反对以内容输出质量为中心的评价（Yannakakis & Togelius、Riedl 一路）。第一章立标准，后三章都回扣这三条。红线：质量和连贯是两个正交的维度，不能写成「生成内容质量更低」。'},
+{id:'gis',w:'生成式交互结构',t:'own',ch:'第二章',scene:'第二章回答：结构性连贯靠什么实现？本文把动态写回、具身协同反馈、张力校准三种机制合起来，称为生成式交互结构。',def:'让玩家的行动真正约束后续生成的一套机制，由动态写回、具身协同反馈、张力校准三部分组成。',mean:'它回答「凭什么能连贯」，属于机制层。长出点：预先编排的分支结构只能等玩家走到预设节点，接不住即兴行动。',eff:'全文的核心概念，第一章的标准要落在它身上。串层纪律：第二章只谈机制，不提前讲叙事形态（第三章）和审美（第四章）。'},
+{id:'ten',w:'张力校准',t:'own',ch:'第二章',scene:'连贯本身会威胁行动自由：约束越稳，故事越容易原地打转。张力校准一节处理的就是这个矛盾。',def:'让故事始终围绕一个没解决的冲突，同时不让它重复、不让它僵住的调节机制。',mean:'理由是「连贯不等于发展」。分两部分：张力激活，制造新的争夺点，回答「不重复」；张力调节，回答「不僵」。它对应第三条标准「约束同一故事处境」。',eff:'修改提醒：这一节的重心要从「保持动态平衡」转到「生成始终围绕处境中未解决的冲突」。「张力激活」这个名字还是暂定。'},
+{id:'seed',w:'关系种子',t:'own',ch:'第三章',scene:'作者不再预写情节，而是设下一组带着张力、尚未定局的关系，让故事从这里长出来。本文把这个起点叫作关系种子。',def:'作者预先设下的一组关系状态，还没定局，又带着持续的张力，故事从它开始生长。',mean:'活性 = 开放性 + 持续张力。弃用「初始配置」（只说明是开头，信息冗余）和「故事原型」（暗示有一条固定路线），用 Façade 和《模拟人生》作对照。',eff:'立场：作者的工作从「写情节」转为「设关系」。出现在第三章第二节第一点，节点（关系状态）也在这里第一次引入。'},
+{id:'rel',w:'关系演化叙事',t:'own',ch:'第三章',scene:'在动态网络里，节点是关系状态，边是行动；只有让关系状态发生改变的那条边，才算一个事件。',def:'以关系状态而不是事件序列为组织中心的叙事，故事表现为关系网络被不断改写。',mean:'第三章的叙事形态概念。它不否认事件和因果，失效的是「预先编排的情节序列」作为因果的载体；一个事件因为改变了关系状态才成为核心事件。',eff:'立场：针对 Propp、Forster、Genette 一路以事件组织叙事的框架，但只反对「预先编排」，不反对事件本身。红线：「关系」一词的首次正式使用留给第三章。'},
+{id:'proc',w:'过程性审美',t:'own',ch:'第四章',scene:'当关系的转折在玩家眼前生成，审美对象就不再只是最后那个故事成品，而是这个转折怎样发生。',def:'欣赏的对象从做好的故事，转到故事在交互中一步步生成的过程。',mean:'第四章的价值论证，包含四种价值：亲历、独属、未决、主体生成。长出点：编排的尺子只量成品，量生成过程时是「失焦」，不是「失效」。',eff:'立场：审美判断不该只以成品质量为准。待定问题：共构性审美单独成节，还是并入过程性审美。'},
+{id:'agency',w:'能动性（agency）',t:'sch',who:'Murray 1997',ch:'第一章',scene:'Murray 在《Hamlet on the Holodeck》中把能动性描述为：采取有意义的行动，并看到自己的选择带来结果的那种满足感。',def:'玩家觉得「我做的事算数」的那种满足感。',mean:'Murray 说的是一种体验上的愉悦，不是系统给了多少选项。她把它和沉浸、转化并列，作为数字叙事的三种审美愉悦。',eff:'取用：第一章「自由」一端的经典来源。也能说明结构性连贯为什么重要：要「看到结果」，行动就得被后面的故事接住。与本文同向，可以用「正如 Murray 所指出的」引入。'},
+{id:'spp',w:'SPP（系统·过程·产物）',t:'sch',who:'Koenitz',ch:'绪论 / 第三章',scene:'Koenitz 用系统、过程、产物三个层面描述互动数字叙事：系统是作品的数字潜能，过程是玩家与系统的交互，产物是每次交互留下的具体叙事。',def:'看互动叙事的三层：作者做的东西（系统），玩家玩的过程（过程），玩完留下的那一份故事（产物）。',mean:'在 Koenitz 那里，「过程」是玩家遍历系统里预先写好的原型故事（protostory）。',eff:'本文沿用这个框架，但「过程」的含义不同：本文的过程指行动实时改写后续生成。红线：每次引用都要说明这一区别。'},
+{id:'proto',w:'原型故事（protostory）',t:'sch',who:'Koenitz',ch:'第三章',scene:'在 Koenitz 的模型里，系统包含一个原型故事（protostory），即作品所有潜在叙事的空间，玩家每次游玩只实现其中一种。',def:'作品里预先装好的「所有可能故事」的总和。',mean:'它是作者预先搭好的潜在空间，玩家在里面走出自己的路径。',eff:'取用：做对照。关系种子不是原型故事，它不预装所有可能的走向，只给出带张力的起点。这也是弃用「故事原型」一词的原因。'},
+{id:'kern',w:'核心事件与卫星事件',t:'sch',who:'Chatman 1978',ch:'第二、三章',scene:'Chatman 区分核心事件（kernel）和卫星事件（satellite）：核心事件是情节的分岔点，删掉会破坏故事逻辑；卫星事件是填充，删掉不伤筋骨。',def:'故事里的「关键转折」和「可有可无的细节」。',mean:'Chatman 分析的是已经写成的叙事文本，核心事件由作者预先安排。',eff:'取用：第二章用它说明生成式交互同样能产生核心事件；第三章只用一句回扣，并主张事件因改变关系状态而成为核心。反对的是「预先编排」的核心，不是核心事件本身。'},
+{id:'para',w:'叙事悖论',t:'sch',who:'Aylett',ch:'第一章',scene:'Aylett 在讨论涌现叙事时指出一个悖论：给玩家越多自由，越难保证故事有结构；结构抓得越紧，自由就越少。',def:'玩家的自由和故事的结构互相打架。',mean:'Aylett 的涌现叙事思路是不预写情节，让角色自主交互，故事从交互中涌现出来。',eff:'取用：第一章的核心冲突（自由与连贯）从这里接起。本文立场：不在两端之间折中，而是改变连贯的判断标准，让行动本身成为连贯的来源。'},
+{id:'dm',w:'戏剧管理器',t:'sch',who:'Mateas & Stern（Façade）',ch:'第一章',scene:'Façade 用戏剧管理器在后台挑选下一个剧情节拍（beat），把玩家的输入引回作者设定的戏剧张力曲线。',def:'在幕后「导演」的程序，按剧情目标决定下一步上演什么。',mean:'玩家的行动会影响选择，但目标曲线是作者预先定好的。',eff:'取用：第一章真值表里可归入调度一路的代表。立场：承认它在某种程度上回应了行动，但连贯仍来自预设曲线，而不是行动本身。'},
+{id:'rhet',w:'程序修辞',t:'sch',who:'Bogost 2007',ch:'第四章',scene:'Bogost 提出程序修辞：游戏通过规则和过程本身提出主张、进行说服，而不只靠文字和画面。',def:'游戏靠「规则怎么运转」来说服人。',mean:'重点在规则系统本身就带着论点。',eff:'取用：可以借来说明约束本身在表达意义，所以「约束怎样组织行动」值得当作审美对象来讨论。属于本文的游戏研究基础文献。'},
+{id:'half',w:'半真实（half-real）',t:'sch',who:'Juul 2005',ch:'第四章',scene:'Juul 认为电子游戏是「半真实」的：规则是真实的，玩家真的会赢或输；虚构世界则是想象出来的。',def:'游戏一半是真的规则，一半是假的世界。',mean:'规则层和虚构层同时作用在玩家身上。',eff:'取用：可接第四章的「拟真信念」：玩家明知是虚构，仍把行动的后果当真。注意不能直接等同，要论证规则层的「真」怎样转成情感上的「信」。'},
+{id:'ga',w:'生成式智能体',t:'sch',who:'Park 等 2023',ch:'第二章',scene:'Park 等人（2023）的生成式智能体由记忆流、反思和规划三部分构成，让角色在沙盒小镇里表现出可信的日常行为。',def:'有记忆、会反思、能做计划的 AI 角色。',mean:'它的目标是「可信的行为」，评价重点是单个角色像不像人。',eff:'取用：说明技术上已经能让角色持续记住并回应玩家行动，是动态写回的技术前提。立场：认同它的技术，但可信的行为不等于叙事连贯，这正是本文要补的缺口。'}
+];
+const S=[
+{id:'s1',s:'诚然，预设分支能保证情节完整，但它无法回应玩家的即兴行动。',m:['诚然','但'],o:['先让步，再反驳','完全认同对方','并列两种观点'],e:'「诚然……但」是先让步再重构：先承认对方的长处，再指出它解决不了的问题。'},
+{id:'s2',s:'既有研究大多聚焦生成内容的质量，却忽视了交互结构本身对连贯的贡献。',m:['却忽视了'],o:['指出对方研究的缺口','客观描述研究范围','表示部分认同'],e:'「忽视了」是在批评：作者要在这个缺口上立自己的论点。'},
+{id:'s3',s:'所谓「开放世界叙事」，往往只是把预写支线铺得更多。',m:['所谓'],o:['和这个说法拉开距离，表示怀疑','引出一个权威定义','强调这个说法很重要'],e:'「所谓」带着保留和讽刺：作者不认这个说法的名副其实。'},
+{id:'s4',s:'这一框架仅仅解释了内容如何生成，没有解释行动如何被约束。',m:['仅仅'],o:['缩小对方贡献的范围','肯定对方解释得很全面','表示作者没有把握'],e:'「仅仅」把对方的贡献压窄，为后面的「没有解释」铺路。'},
+{id:'s5',s:'在某种程度上，戏剧管理器已经触及了这一问题。',m:['在某种程度上'],o:['部分认可，保留判断','完全否定对方','引导读者注意关键证据'],e:'「在某种程度上」是有限认可：承认一部分，留出后面批评的空间。'},
+{id:'s6',s:'值得注意的是，玩家并没有因为输出质量下降而中断沉浸。',m:['值得注意的是'],o:['引导读者注意关键证据','先让步再反驳','质疑前文的结论'],e:'「值得注意的是」把读者的目光拉到作者要用的证据上。'},
+{id:'s7',s:'本文沿用 Koenitz 的 SPP 框架，但对「过程」一词重新界定。',m:['沿用','但','重新界定'],o:['继承框架，同时改写关键概念','完全照搬他人框架','彻底推翻他人框架'],e:'「沿用……但重新界定」表明既站在这位学者肩上，又在关键处分道。'},
+{id:'s8',s:'这一判断似乎过于乐观。',m:['似乎过于'],o:['委婉地批评','表示赞同','引出新概念'],e:'「似乎过于」是礼貌的否定：语气软，立场是反对。'},
+{id:'s9',s:'正如 Murray 所指出的，能动性是一种体验，而不是一项功能。',m:['正如','所指出的'],o:['借权威支持自己的论点','准备反驳这位学者','和这位学者拉开距离'],e:'「正如……所指出的」是把学者拉到自己一边，作为同盟引用。'},
+{id:'s10',s:'与其说这是故事的缺陷，不如说是一种新的组织方式。',m:['与其说','不如说'],o:['对现象重新定性','并列两种同样成立的解释','表示犹豫不决'],e:'「与其说……不如说」是重新定性：否定前一种看法，提出作者的看法。'}
+];
+const C=[
+{id:'c1',q:'本文提出「生成式___结构」。',o:['交互','互动'],e:'自创概念用「交互」；「互动」只在引用领域惯例时使用。'},
+{id:'c2',q:'第二章描述 AI、玩家与系统在结构上的___。',o:['协同','共构'],e:'「协同」用于结构描述；「共构」留给第四章的审美轴。'},
+{id:'c3',q:'第四章讨论玩家与 AI ___出的审美体验。',o:['共构','协同'],e:'「共构」只在第四章审美轴上使用。'},
+{id:'c4',q:'第二章分析动态写回的___。',o:['时序节奏','关系节奏'],e:'「关系」的首次正式使用留给第三章的叙事中心，前面章节用「时序节奏」。'},
+{id:'c5',q:'传统标准把连贯看作文本的___。',o:['成品属性','过程产物'],e:'第一章结尾用「成品属性／过程产物」这对词设钩子，第二章开头要用同一对词回应。'},
+{id:'c6',q:'本文认为，连贯是交互的___。',o:['过程产物','成品属性'],e:'连贯在交互中产生，所以是过程产物。'},
+{id:'c7',q:'用编排的尺子衡量生成式叙事，问题在于___：尺子还能用，只是没对准对象。',o:['失焦','失效'],e:'第四章第一节的判断：编排的尺子看不见关系转折怎样发生，是失焦，不是失效。'},
+{id:'c8',q:'下面哪个写法符合术语规范？',o:['结构性交互审美','结构性交互结构'],e:'「结构性」修饰的是审美主张；「结构性交互结构」是禁用写法。'},
+{id:'c9',q:'Koenitz 的 process，指玩家对___的遍历。',o:['预先写好的原型故事','实时生成的关系网络'],e:'这是 Koenitz 的用法，不是本文的用法，每次引用都要说明区别。'}
+];
+const KEY='thesis-terms-v1';
+let mem={terms:{},days:{},spot:{},drafts:{}};
+const load=()=>{try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);mem={terms:o.terms||{},days:o.days||{},spot:o.spot||{},drafts:o.drafts||{}}}}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}};
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=ds(new Date());
+const prevDay=s=>{const p=s.split('-').map(Number);return ds(new Date(p[0],p[1]-1,p[2]-1))};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const rng=seed=>{let x=seed%2147483647;if(x<=0)x+=2147483646;return()=>(x=x*16807%2147483647)/2147483647};
+const shuffle=(a,seed)=>{const r=rng(seed),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const t=b[i];b[i]=b[j];b[j]=t}return b};
+const hist=id=>(mem.terms[id]&&mem.terms[id].hist)||{};
+const dates=id=>Object.keys(hist(id)).sort();
+const streak=id=>{const h=hist(id);let n=0,want=null;for(const d of dates(id).reverse()){if(want&&d!==want)break;if(!h[d].ok)break;n++;want=prevDay(d)}return n};
+const status=id=>!dates(id).length?'未练':streak(id)>=3?'掌握':'待巩固';
+const wrongs=id=>Object.values(hist(id)).filter(r=>!r.ok).length;
+const lastOk=id=>{const d=dates(id);return d.length&&hist(id)[d[d.length-1]].ok?1:0};
+const reviewList=()=>T.filter(x=>status(x.id)==='待巩固').sort((a,b)=>(lastOk(a.id)-lastOk(b.id))||(wrongs(b.id)-wrongs(a.id))||(streak(a.id)-streak(b.id)));
+const pickTerms=()=>{const unp=T.filter(x=>!dates(x.id).length);let pool=unp.concat(reviewList());if(pool.length<2){const old=T.filter(x=>status(x.id)==='掌握').sort((a,b)=>dates(a.id).slice(-1)[0]<dates(b.id).slice(-1)[0]?-1:1);pool=pool.concat(old)}return pool.slice(0,2).map(x=>x.id)};
+const sc=x=>{const r=mem.spot[x.id];if(!r)return 0;if(!r.last)return 1;return 2+r.right};
+const makeSpot=round=>{const seed=hash(today+'#'+round);const pick=(arr,n)=>shuffle(arr,seed).sort((a,b)=>sc(a)-sc(b)).slice(0,n).map(x=>x.id);return pick(S,4).concat(pick(C,2))};
+const ensureDay=()=>{let d=mem.days[today];if(!d)d=mem.days[today]={picks:pickTerms(),done:{},spot:null};if(!d.spot)d.spot={round:0,ids:makeSpot(0),ans:{},graded:false};return d};
+const findT=id=>T.find(x=>x.id===id);
+const draft=id=>mem.drafts[id]||(mem.drafts[id]={a:['','',''],stage:'input',c:[false,false,false],fix:'',warn:false});
+const hl=(s,marks)=>{let out='',pos=0;for(const m of marks){const i=s.indexOf(m,pos);if(i<0)continue;out+=esc(s.slice(pos,i))+'<mark>'+esc(m)+'</mark>';pos=i+m.length}return out+esc(s.slice(pos))};
+
+function cardHTML(x){
+  const d=ensureDay(),done=d.done[x.id],refs=[x.def,x.mean,x.eff],hints=[P1,P2[x.t],P3];
+  const head='<header><h3 class="term kai">'+esc(x.w)+'</h3><span class="tag">'+TYPES[x.t]+(x.who?' · '+esc(x.who):'')+' · '+esc(x.ch)+'</span></header><p class="scene">'+esc(x.scene)+'</p>';
+  if(done){
+    const k=streak(x.id);
+    return '<article class="card" data-id="'+x.id+'">'+head+'<p class="done-head">'+(done.ok?'<span class="pill ok">三项都对</span>':'<span class="pill bad">记为待巩固</span>')+'<span class="note">连续答对 '+k+' 天'+(k>=3?'，已掌握':'')+'</span></p><ol class="steps">'+LABS.map((l,i)=>'<li><span class="lab">'+l+' <span class="'+(done.c[i]?'ok':'bad')+'">'+(done.c[i]?'✓':'✗')+'</span></span><div class="mine">'+esc(done.a[i])+'</div><details><summary>参考答案</summary><div class="ref">'+esc(refs[i])+'</div></details></li>').join('')+'</ol>'+(done.fix?'<p class="lab" style="margin:14px 0 0">订正</p><div class="mine">'+esc(done.fix)+'</div>':'')+'</article>';
+  }
+  const dr=draft(x.id);
+  if(dr.stage==='grade'){
+    return '<article class="card" data-id="'+x.id+'">'+head+'<ol class="steps">'+LABS.map((l,i)=>'<li><span class="lab">'+l+'</span><div class="mine">'+esc(dr.a[i])+'</div><div class="ref"><small>参考答案（允许不同表述）</small>'+esc(refs[i])+'</div><label class="chk" for="c-'+x.id+'-'+i+'"><input type="checkbox" id="c-'+x.id+'-'+i+'" data-id="'+x.id+'" data-i="'+i+'"'+(dr.c[i]?' checked':'')+'>'+CHK[i]+'</label></li>').join('')+'<li><label class="lab" for="f-'+x.id+'">订正（选填）</label><textarea id="f-'+x.id+'" data-id="'+x.id+'" data-f="1" placeholder="把没说准的地方改一遍">'+esc(dr.fix)+'</textarea></li></ol><p class="msg" role="status"></p><button class="btn main" type="button" data-act="save" data-id="'+x.id+'">完成批改并保存</button></article>';
+  }
+  return '<article class="card" data-id="'+x.id+'">'+head+'<ol class="steps">'+LABS.map((l,i)=>'<li><label class="lab" for="a-'+x.id+'-'+i+'">'+l+'</label><p class="hint">'+esc(hints[i])+'</p><textarea id="a-'+x.id+'-'+i+'" data-id="'+x.id+'" data-i="'+i+'">'+esc(dr.a[i])+'</textarea></li>').join('')+'</ol><p class="msg" role="status"></p><button class="btn main" type="button" data-act="submit" data-id="'+x.id+'">提交作答，查看参考答案</button></article>';
+}
+function todayHTML(){
+  const d=ensureDay(),xs=d.picks.map(findT).filter(Boolean);
+  return '<div class="grid2">'+xs.map(cardHTML).join('')+'</div><p class="note" style="margin-top:16px">学者术语的情境段落按原意改写，不是原文引文；自创概念的参考答案按目前的章节设定写，定稿改了要同步改这里。</p>';
+}
+function spotHTML(){
+  const sp=ensureDay().spot,items=sp.ids.map(id=>S.find(x=>x.id===id)||C.find(x=>x.id===id)).filter(Boolean);
+  const qs=items.map((x,n)=>{
+    const isS=!!x.m,pick=sp.ans[x.id],opts=shuffle(x.o.map((t,i)=>({t,i})),hash(x.id+today+sp.round));
+    return '<div class="q"><span class="kind">'+(n+1)+'. '+(isS?'态度词：画线的词在做什么？':'比一比：选出合规的术语')+'</span><p class="s">'+(isS?hl(x.s,x.m):esc(x.q))+'</p>'+opts.map(o=>{const id='o-'+x.id+'-'+o.i;let cls='opt';if(sp.graded){if(o.i===0)cls+=' right';else if(pick===o.i)cls+=' wrong'}return '<label class="'+cls+'" for="'+id+'"><input type="radio" name="r-'+x.id+'" id="'+id+'" data-q="'+x.id+'" value="'+o.i+'"'+(pick===o.i?' checked':'')+(sp.graded?' disabled':'')+'>'+esc(o.t)+'</label>'}).join('')+(sp.graded?'<p class="exp"><b class="'+(pick===0?'ok':'bad')+'">'+(pick===0?'对':'错')+'</b>'+esc(x.e)+'</p>':'')+'</div>';
+  }).join('');
+  const score=items.filter(x=>sp.ans[x.id]===0).length;
+  return '<h2>辨认练习</h2><p class="note">态度词：认出作者在哪里流露立场。比一比：守住你自己的术语红线。全部选完再交卷，交卷后一起看对错。</p>'+(sp.graded?'<p class="done-head">本组 '+score+' / '+items.length+'</p>':'')+'<div class="spotgrid">'+qs+'</div><p class="msg" id="spotMsg" role="status"></p>'+(sp.graded?'<button class="btn" type="button" data-act="again">再来一组</button>':'<button class="btn main" type="button" data-act="hand">交卷</button>');
+}
+function stepErr(){let tot=0;const err=[0,0,0];for(const x of T)for(const r of Object.values(hist(x.id))){tot++;r.c.forEach((v,i)=>{if(!v)err[i]++})}return{tot,err}}
+function bankHTML(){
+  const {tot,err}=stepErr(),names=['① 本义','② 用法与依据','③ 立场与取用'];
+  const bars='<div class="bars">'+names.map((n,i)=>{const p=tot?Math.round(err[i]/tot*100):0;return '<div class="bar"><span>'+n+'</span><span class="t"><i style="width:'+p+'%"></i></span><b>'+(tot?p+'%':'—')+'</b></div>'}).join('')+'</div>';
+  const rows=T.map(x=>{const s=status(x.id),cls=s==='掌握'?'ok':s==='待巩固'?'bad':'new';return '<tr><td><span class="kai" style="font-size:18px;font-weight:600">'+esc(x.w)+'</span></td><td>'+TYPES[x.t]+(x.who?' · '+esc(x.who):'')+'</td><td>'+esc(x.ch)+'</td><td><span class="pill '+cls+'">'+s+'</span></td><td class="n">'+streak(x.id)+' 天</td><td><button class="btn" type="button" data-act="add" data-id="'+x.id+'">加练</button></td></tr>'}).join('');
+  const log=[];for(const x of T)for(const d of dates(x.id))log.push({d,w:x.w,ok:hist(x.id)[d].ok});log.sort((a,b)=>a.d<b.d?1:-1);
+  return '<h2>三步错误率</h2><p class="note">按每个词每天一次计算，共 '+tot+' 次作答。</p>'+bars+'<h2>术语表</h2><div class="scroll"><table class="stack"><thead><tr><th>术语</th><th>类型</th><th>章节</th><th>状态</th><th>连续答对</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div><details><summary>作答记录</summary>'+(log.length?'<ul class="hist">'+log.slice(0,80).map(r=>'<li>'+r.d+'　'+esc(r.w)+'　<span class="'+(r.ok?'ok':'bad')+'">'+(r.ok?'三项都对':'待巩固')+'</span></li>').join('')+'</ul>':'<p class="note">还没有记录。</p>')+'</details><details><summary>备份与恢复</summary><p class="note">记录只存在这台设备的这个浏览器里。换设备前先复制备份，在新设备粘贴恢复。</p><button class="btn" type="button" data-act="copy">复制备份</button><textarea id="bk" style="margin-top:10px" placeholder="把备份内容粘贴到这里"></textarea><button class="btn" type="button" data-act="restore" style="margin-top:8px">恢复记录</button><p class="msg" id="bkMsg" role="status"></p></details>';
+}
+function dash(){
+  const d=ensureDay(),st=T.map(x=>status(x.id)),mastered=st.filter(s=>s==='掌握').length,tobe=st.filter(s=>s==='待巩固').length;
+  const {tot,err}=stepErr();let r=0,w=0;for(const k in mem.spot){r+=mem.spot[k].right;w+=mem.spot[k].wrong}
+  const wi=err.indexOf(Math.max(...err)),wname=['① 本义','② 用法与依据','③ 立场与取用'];
+  document.getElementById('sub').textContent=today+' · 共 '+T.length+' 个术语 · 连续 3 天答对算掌握';
+  document.getElementById('stats').innerHTML=[['已掌握',mastered+' / '+T.length],['待巩固',String(tobe)],['辨认正确率',r+w?Math.round(r/(r+w)*100)+'%':'—'],['最弱一步',tot&&err[wi]?wname[wi]:'—']].map(s=>'<div class="stat"><strong>'+s[1]+'</strong><span>'+s[0]+'</span></div>').join('');
+  const J=['① 本义错得最多：先把术语用一句大白话说出来，说不出来就是还没懂。','② 用法与依据错得最多：读文献时标出学者给这个词下定义的那一句，再和你自己的用法对一对。','③ 立场与取用错得最多：读文献时先圈转折词和态度词，问一句「他在反对谁」。'];
+  document.getElementById('judge').textContent=!tot?'还没有记录。做完今天的两个术语，这里会告诉你哪一步最弱。':err[wi]?J[wi]:'三步都没出错。保持每天两个词，把重点放到辨认练习。';
+  const left=d.picks.filter(id=>!d.done[id]),np=document.getElementById('next'),nb=document.getElementById('nextBtn');
+  if(left.length){np.innerHTML='今天先做：<b>'+left.map(id=>esc(findT(id).w)).join('、')+'</b>。每个词三步，约 15 分钟。';nb.textContent='开始作答';nb.dataset.go='today'}
+  else if(!d.spot.graded){np.innerHTML='两个术语做完了。接着做 <b>6 道辨认题</b>，约 5 分钟。';nb.textContent='去辨认';nb.dataset.go='spot'}
+  else{np.innerHTML='今天的练习完成了。明天会优先出还没掌握的词。';nb.textContent='看进度';nb.dataset.go='bank'}
+}
+const VIEWS=['today','spot','bank'];
+function view(){
+  const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'today';
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===v)));
+  document.getElementById('view').innerHTML=v==='today'?todayHTML():v==='spot'?spotHTML():bankHTML();
+  save();dash();
+}
+const go=v=>{if(location.hash.slice(1)===v)view();else location.hash=v};
+const V=document.getElementById('view');
+V.addEventListener('input',e=>{
+  const el=e.target;if(el.tagName!=='TEXTAREA'||!el.dataset.id)return;
+  const dr=draft(el.dataset.id);if(el.dataset.f)dr.fix=el.value;else dr.a[Number(el.dataset.i)]=el.value;save();
+});
+V.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.type==='checkbox'&&el.dataset.id){const dr=draft(el.dataset.id);dr.c[Number(el.dataset.i)]=el.checked;dr.warn=false;save()}
+  if(el.type==='radio'&&el.dataset.q){ensureDay().spot.ans[el.dataset.q]=Number(el.value);save()}
+});
+V.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const act=b.dataset.act,id=b.dataset.id,card=b.closest('.card'),msg=card&&card.querySelector('.msg');
+  if(act==='submit'){const dr=draft(id);if(dr.a.some(s=>!s.trim())){msg.textContent='三步都要写，才能看参考答案。';return}dr.stage='grade';dr.c=[false,false,false];dr.warn=false;view();const c=document.getElementById('c-'+id+'-0');if(c)c.focus()}
+  if(act==='save'){const dr=draft(id),ok=dr.c.every(Boolean);if(!ok&&!dr.warn){dr.warn=true;save();msg.textContent='还有没勾的项，这个词会记为待巩固。再点一次「完成批改并保存」确认。';return}
+    const r={ok,c:dr.c.slice(),a:dr.a.slice(),fix:dr.fix};if(!mem.terms[id])mem.terms[id]={hist:{}};mem.terms[id].hist[today]=r;ensureDay().done[id]=r;delete mem.drafts[id];view();window.dispatchEvent(new Event('thesis-progress'))}
+  if(act==='hand'){const sp=ensureDay().spot;if(sp.ids.some(q=>sp.ans[q]===undefined)){document.getElementById('spotMsg').textContent='还有题没选，全部选完再交卷。';return}
+    sp.graded=true;for(const q of sp.ids){const r=mem.spot[q]||(mem.spot[q]={right:0,wrong:0,last:false});const ok=sp.ans[q]===0;if(ok)r.right++;else r.wrong++;r.last=ok}view();window.dispatchEvent(new Event('thesis-progress'));window.scrollTo(0,0)}
+  if(act==='again'){const sp=ensureDay().spot;sp.round++;sp.ids=makeSpot(sp.round);sp.ans={};sp.graded=false;view()}
+  if(act==='add'){const d=ensureDay();if(!d.picks.includes(id))d.picks.push(id);save();go('today')}
+  if(act==='copy'){const m=document.getElementById('bkMsg'),txt=JSON.stringify(mem);const fb=()=>{document.getElementById('bk').value=txt;m.textContent='没能直接复制，备份已放进下面的框里，请手动全选复制。'};try{navigator.clipboard.writeText(txt).then(()=>{m.textContent='备份已复制。'},fb)}catch(err){fb()}}
+  if(act==='restore'){const m=document.getElementById('bkMsg');try{const o=JSON.parse(document.getElementById('bk').value);if(!o||typeof o!=='object'||!o.terms)throw 0;mem={terms:o.terms,days:o.days||{},spot:o.spot||{},drafts:o.drafts||{}};view();document.getElementById('bkMsg').textContent='记录已恢复。'}catch(err){m.textContent='内容不像备份，请检查后再试。'}}
+});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+document.getElementById('nextBtn').addEventListener('click',e=>go(e.currentTarget.dataset.go));
+window.addEventListener('hashchange',view);
+load();view();
+window.thesisProgress = {
+  snapshot: () => JSON.stringify(mem),
+  restore: snapshot => {
+    const previous = JSON.stringify(mem);
+    const backupKey = KEY + ':before-cloud-restore:' + new Date().toISOString();
+    localStorage.setItem(backupKey, previous);
+    localStorage.setItem(KEY, snapshot);
+    load();
+    view();
+    return previous;
+  }
+};
+}
+</script>
+</body>
+</html>
