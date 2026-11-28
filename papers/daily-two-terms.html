@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日两词 · 论文术语训练</title><link rel="stylesheet" href="../style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
+<script defer src="daily-two-terms.js"></script>
+</head>
+<body><main>
+<nav><a href="../">试卷库</a></nav>
+<h1>每日两词 · 论文术语训练</h1>
+<p>第 01 天 · 互动叙事与交互设计 · 约 20 分钟</p>
+<section>
+<h2>家庭云端</h2>
+<form id="unlock"><label for="pass">原家庭暗号</label><input id="pass" type="password" autocomplete="off"> <button>解锁并同步</button></form>
+<button id="sync" type="button">同步与恢复</button>
+<p id="cloud-status" role="status">本机练习可直接开始。解锁家庭云端后可跨设备恢复提交记录。</p>
+</section>
+<p id="local-status" role="status"></p>
+<div id="terms"></div>
+<section><h2>错题与三轮巩固</h2><p>每个需要订正的术语依次重做三轮。每轮自评达标后进入下一轮。</p><div id="review"></div></section>
+<section><h2>答题记录</h2><div id="history"></div></section>
+</main></body></html>
